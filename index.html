@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>상금 상품권 고르기</title>
+<meta name="claude:search" content="아이 이름과 휴대폰 번호 마지막 4자리를 넣으면 대회 상금을 보여 주고, 그 금액을 받을 상품권 종류를 하나 골라 한 번 신청하는 한국어 모바일 웹앱. 관리자 창에서 신청 현황을 보고 신청을 다시 풀어 줄 수 있다. 여러 파스텔 색이 섞인 화면에 트로피와 선물 상자 그림이 있다. 상품 신청 페이지, 상금 조회.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#3a3357;--soft:#645d80;--sky:#cfe9fb;--pink:#ffd9e4;--butter:#fff0b8;--mint:#cdf1de;--lilac:#e2dbfb;--peach:#ffdfc9;--go:#5b4bb5;--bad:#b3264f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--sky);color:var(--ink);font:16px/1.6 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,.num,button{font-family:Jua,'Noto Sans KR',sans-serif;font-weight:400}
+h1,h2,p{margin:0}
+button{font-size:19px;min-height:52px;border:0;border-radius:18px;padding:8px 22px;background:var(--go);color:#fff;cursor:pointer}
+button:disabled{background:#d9d4e8;color:#645d80;cursor:default}
+button.sub{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--lilac)}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+.wrap{max-width:860px;margin:auto;padding-inline:18px}
+.err{color:var(--bad);font-weight:700}
+.err:empty{display:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#login{min-height:100vh;background:linear-gradient(#cfe9fb 0 46%,#ffe3ea 46%)}
+#login .wrap{max-width:460px;padding-block:28px 40px}
+#login h1{font-size:clamp(34px,9vw,44px);line-height:1.1;text-align:center}
+#login svg{display:block;width:100%;height:auto;margin-top:6px}
+form{background:#fff;border-radius:28px;padding:24px 22px;display:grid;gap:16px;margin-top:-14px;position:relative}
+label{display:grid;gap:6px;font-weight:700}
+input{font:500 20px 'Noto Sans KR',sans-serif;color:var(--ink);height:56px;border:2px solid var(--lilac);border-radius:16px;padding:0 16px;width:100%;background:#fcfbff}
+#last4{letter-spacing:.35em}
+input::placeholder{color:#8a84a3;letter-spacing:0;font-size:17px}
+.link{display:block;margin:14px auto 0;background:none;color:var(--soft);font-size:16px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.demo{font-size:14px;color:var(--soft);text-align:center;margin-top:16px}
+</style>
+<main id="login"><div class="wrap">
+  <h1>내 상금으로<br>상품권 고르기</h1>
+  <svg viewBox="0 0 420 220" role="img" aria-label="트로피와 선물 상자">
+    <ellipse cx="210" cy="206" rx="190" ry="13" fill="#f3c3d2"/>
+    <g><rect x="38" y="122" width="96" height="82" rx="8" fill="#b6e6cd"/><path d="M104 122h22a8 8 0 0 1 8 8v66a8 8 0 0 1-8 8h-22z" fill="#98d6b6"/><rect x="30" y="104" width="112" height="26" rx="8" fill="#cdf1de"/><rect x="77" y="104" width="18" height="100" fill="#ff9fb9"/><path d="M86 104C58 104 48 78 64 72c14-5 22 18 22 32zM86 104c28 0 38-26 22-32-14-5-22 18-22 32z" fill="#ffb9cc" stroke="#ff9fb9" stroke-width="4"/></g>
+    <g><rect x="292" y="140" width="88" height="64" rx="8" fill="#cabdf6"/><path d="M352 140h20a8 8 0 0 1 8 8v48a8 8 0 0 1-8 8h-20z" fill="#b3a3ec"/><rect x="284" y="122" width="104" height="26" rx="8" fill="#e2dbfb"/><rect x="327" y="122" width="18" height="82" fill="#ffd66e"/><path d="M336 122c-26 0-36-24-21-30 13-5 21 17 21 30zM336 122c26 0 36-24 21-30-13-5-21 17-21 30z" fill="#ffe59b" stroke="#ffd66e" stroke-width="4"/></g>
+    <g><path d="M163 54h-26c-4 40 14 58 42 60M257 54h26c4 40-14 58-42 60" fill="none" stroke="#f2bb45" stroke-width="12" stroke-linecap="round"/><path d="M158 34h104c2 60-14 100-52 104-38-4-54-44-52-104z" fill="#ffd66e"/><path d="M232 34h30c2 60-14 100-52 104 20-18 26-60 22-104z" fill="#f5c04c"/><rect x="152" y="26" width="116" height="16" rx="8" fill="#ffe59b"/><path d="M200 136h20l5 34h-30z" fill="#f2bb45"/><rect x="172" y="168" width="76" height="36" rx="8" fill="#ff9fb9"/><path d="M224 168h16a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-16z" fill="#f0829f"/><path d="m206 56 9 18 20 3-14 14 3 20-18-10-18 10 3-20-14-14 20-3z" fill="#fff8df"/></g>
+    <g><circle cx="30" cy="56" r="7" fill="#ffb9cc"/><circle cx="112" cy="26" r="6" fill="#fff"/><circle cx="318" cy="30" r="8" fill="#cabdf6"/><circle cx="396" cy="74" r="6" fill="#fff0b8"/><rect x="66" y="34" width="12" height="12" rx="3" fill="#ffd66e" transform="rotate(24 72 40)"/><rect x="366" y="28" width="12" height="12" rx="3" fill="#ff9fb9" transform="rotate(-18 372 34)"/></g>
+  </svg>
+  <form id="f" novalidate>
+    <label for="kid">아이 이름<input id="kid" autocomplete="off" maxlength="20" placeholder="이름을 넣어 주세요"></label>
+    <label for="last4">휴대폰 번호 마지막 4자리<input id="last4" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="숫자 4자리"></label>
+    <p class="err" id="e1" role="alert"></p>
+    <button id="go">상금 확인하기</button>
+  </form>
+  <p class="demo" id="demo" hidden>미리보기용 예시: 김하늘 1234 · 이바다 5678 · 관리자 비밀번호 0000</p>
+  <button class="link" id="toadm">관리자</button>
+</div></main>
+
+<style>
+#shop{background:#fff;min-height:100vh;padding-bottom:190px}
+.top{background:var(--butter);padding-block:26px 30px}
+.top .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.top h1{font-size:24px;line-height:1.3}
+.top .num{font-size:clamp(48px,14vw,76px);line-height:1.1;display:block}
+.top ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.top li{background:#fff;border-radius:12px;padding:5px 12px;font-size:15px}
+#out{font-size:16px;min-height:44px;padding:4px 14px;white-space:nowrap}
+#shop h2{font-size:26px;margin:26px 0 4px}
+#note{color:var(--soft)}
+#grid{border:0;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.p{display:grid;justify-items:center;gap:4px;border-radius:22px;padding:14px 10px;cursor:pointer;position:relative;text-align:center}
+.p svg{height:84px}
+.p b{font:400 22px/1.3 Jua,'Noto Sans KR',sans-serif}
+.p input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.p:has(input:checked){box-shadow:0 0 0 4px var(--go)}
+.p:has(input:checked)::after{content:'✓';position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--go);color:#fff;font-weight:700;line-height:30px}
+.p:has(input:focus-visible){outline:3px solid var(--go);outline-offset:6px}
+#own{margin-top:18px}
+.bar{position:fixed;inset:auto 0 0;background:#fff;box-shadow:0 -4px 24px #3a335726;padding:14px 0 max(14px,env(safe-area-inset-bottom));z-index:2}
+.bar .line{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+.bar .num{font-size:21px}
+.bar button{width:100%}
+</style>
+<main id="shop" hidden>
+  <div class="top"><div class="wrap">
+    <div class="row"><h1 id="hi"></h1><button class="sub" id="out">처음으로</button></div>
+    <span class="num" id="prize"></span>
+    <ul id="from"></ul>
+  </div></div>
+  <div class="wrap">
+    <h2>어떤 상품권으로 받을까요?</h2>
+    <p id="note"></p>
+    <fieldset id="grid" aria-label="상품권 종류"></fieldset>
+    <label id="own" for="etc" hidden>받고 싶은 상품권을 적어 주세요<input id="etc" maxlength="40" autocomplete="off" placeholder="예: 문화상품권"></label>
+  </div>
+  <div class="bar"><div class="wrap">
+    <div class="line"><span>고른 상품권</span><span class="num" id="sum"></span></div>
+    <button id="next">상품권을 골라 주세요</button>
+  </div></div>
+</main>
+
+<style>
+#check,#done{min-height:100vh;padding-block:36px}
+#check{background:var(--lilac)}#done{background:var(--mint)}
+#check .wrap,#done .wrap{max-width:480px;display:grid;gap:16px}
+#check h1,#done h1{font-size:34px;line-height:1.2}
+.slip{background:#fff;border-radius:24px;padding:8px 20px}
+.slip div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:2px dashed #e6e1f5}
+.slip div:last-child{border:0;font-weight:700}
+.slip span:first-child{white-space:nowrap}.slip span:last-child{text-align:right;overflow-wrap:anywhere}
+</style>
+<main id="check" hidden><div class="wrap">
+  <h1>이대로 신청할까요?</h1>
+  <div class="slip" id="s1"></div>
+  <p><b>한 번 신청하면 다시 들어와서 바꿀 수 없어요.</b> 상품권 종류를 한 번 더 확인해 주세요.</p>
+  <p class="err" id="e2" role="alert"></p>
+  <button id="send">신청하기</button>
+  <button class="sub" id="back">다시 고르기</button>
+</div></main>
+<main id="done" hidden><div class="wrap">
+  <h1 id="dh"></h1>
+  <p id="dp"></p>
+  <div class="slip" id="s2"></div>
+  <button id="home">처음으로</button>
+</div></main>
+
+<style>
+#admin{min-height:100vh;background:#fff;padding-bottom:48px}
+#admin .top{background:var(--peach)}
+#admin h1{font-size:30px}
+#af{max-width:420px;margin:28px auto 0;padding:0}
+#sumup{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#sumup span{background:#fff;border-radius:12px;padding:5px 12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
+.tools button{font-size:16px;min-height:44px;padding:4px 16px;border-radius:14px}
+.tools button[aria-pressed=true]{background:var(--go);color:#fff;box-shadow:none}
+#re{margin-left:auto}
+.k{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;border-radius:20px;padding:14px 16px;margin-top:10px;background:#f4f2fa}
+.k.did{background:var(--mint)}.k.free{background:var(--butter)}
+.k b{font:400 21px/1.3 Jua,'Noto Sans KR',sans-serif}
+.k .num{font-size:20px;text-align:right}
+.k p{grid-column:1/-1;font-size:15px;overflow-wrap:anywhere}
+.k .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.k .act button{font-size:16px;min-height:44px;padding:4px 16px;border-radius:14px}
+</style>
+<main id="admin" hidden>
+  <div class="top"><div class="wrap">
+    <div class="row" style="align-items:center"><h1>관리자</h1><button class="sub" id="aout" style="font-size:16px;min-height:44px">나가기</button></div>
+    <div id="sumup"></div>
+  </div></div>
+  <div class="wrap">
+    <form id="af" novalidate>
+      <label for="adminpw">관리자 비밀번호<input id="adminpw" type="password" autocomplete="off" maxlength="30"></label>
+      <button id="ago">들어가기</button>
+    </form>
+    <p class="err" id="e3" role="alert" style="margin-top:14px"></p>
+    <div id="panel" hidden>
+      <div class="tools" id="tabs"></div>
+      <div id="kids"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+// ▼▼▼ 구글 Apps Script를 배포한 뒤, 받은 주소를 따옴표 안에 붙여 넣으세요. 비어 있으면 예시 화면으로 움직입니다.
+const API_URL = 'https://script.google.com/macros/s/AKfycbyiuno2e5Xl_aJ8TFUUu8hVwNxjlpGI8VPoaC8dmqGpGird5cCmbwsrWRhKl3CMt5jH/exec';
+// ▲▲▲
+{
+const $=i=>document.getElementById(i), won=n=>Number(n).toLocaleString('ko-KR')+'원';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let me=null, pick='', pin='', kid='';
+const OWN='직접입력', DONE='이미 신청을 마쳤어요. 바꾸고 싶으면 담당 선생님께 말씀해 주세요.';
+
+// ----- 예시 자료 (API_URL이 비어 있을 때만 사용)
+const demo={kids:{'김하늘1234':50000,'이바다5678':20000},orders:{}};
+function demoApi(q){
+  if(q.action==='list'||q.action==='release'){
+    if(q.admin!=='0000') return {ok:false,error:'비밀번호가 맞지 않아요.'};
+    if(q.action==='release') demo.orders[q.name+q.pin].free=true;
+    return {ok:true,kids:Object.entries(demo.kids).map(([k,total])=>{ const o=demo.orders[k];
+      return {name:k.slice(0,-4),pin:k.slice(-4),total,state:!o?'none':o.free?'free':'done',choice:o?(o.etc||o.choice):'',time:o?o.time:''}; })};
+  }
+  const k=q.name+q.pin, a=demo.kids[k];
+  if(!a) return {ok:false,error:'이름이나 번호가 맞지 않아요. 다시 확인해 주세요.'};
+  if(demo.orders[k]&&!demo.orders[k].free) return {ok:false,error:DONE};
+  if(q.action==='order') demo.orders[k]={choice:q.choice,etc:q.etc,time:'방금'};
+  return {ok:true,name:q.name,prizes:[{title:'대회 상금',amount:a}],total:a,items:['CU','GS25','이마트24','아트박스','다이소','구글플레이',OWN],order:demo.orders[k]||null,open:true,notice:'',deadline:''};
+}
+async function api(q){
+  if(!API_URL) return demoApi(q);
+  try{
+    const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(q)});
+    return await r.json();
+  }catch(e){ return {ok:false,error:'연결이 잘 안 돼요. 잠시 후 다시 눌러 주세요.'}; }
+}
+
+// ----- 종류별 그림
+const art=[
+ [/^CU$/i,'<path d="M18 44h64v40H18z" fill="#fff"/><path d="M26 54h22v30H26z" fill="#e2dbfb"/><path d="M55 54h20v16H55z" fill="#e2dbfb"/><path d="M14 22h72l6 22H8z" fill="#8f7fe0"/><path d="M31 22h12l-1 22H25zM57 22h12l6 22H58z" fill="#fff"/>'],
+ [/GS/i,'<path d="M18 44h64v40H18z" fill="#fff"/><path d="M26 54h22v30H26z" fill="#cfe9fb"/><path d="M55 54h20v16H55z" fill="#cfe9fb"/><path d="M14 22h72l6 22H8z" fill="#6bb2e0"/><path d="M31 22h12l-1 22H25zM57 22h12l6 22H58z" fill="#fff"/>'],
+ [/이마트/,'<path d="M18 44h64v40H18z" fill="#fff"/><path d="M26 54h22v30H26z" fill="#fff0b8"/><path d="M55 54h20v16H55z" fill="#fff0b8"/><path d="M14 22h72l6 22H8z" fill="#f2bb45"/><path d="M31 22h12l-1 22H25zM57 22h12l6 22H58z" fill="#fff"/>'],
+ [/아트박스/,'<path d="M22 60V34l9-18 9 18v26z" fill="#ff9fb9"/><path d="M42 60V26l9-18 9 18v34z" fill="#ffd66e"/><path d="M62 60V36l9-18 9 18v24z" fill="#8cc9f0"/><rect x="16" y="54" width="70" height="34" rx="6" fill="#fff"/><path d="M16 67h70" stroke="#ff9fb9" stroke-width="6"/>'],
+ [/다이소/,'<path d="M30 44c0-36 40-36 40 0" fill="none" stroke="#5b4bb5" stroke-width="6"/><path d="M12 42h76l-9 44H21z" fill="#fff"/><path d="M12 42h76l-2 10H14z" fill="#ff9fb9"/><path d="M34 60v18M50 60v18M66 60v18" stroke="#cabdf6" stroke-width="6" stroke-linecap="round"/>'],
+ [/구글|플레이/,'<path d="M30 30h40c18 0 24 48 12 50-9 2-12-14-20-14H38c-8 0-11 16-20 14-12-2-6-50 12-50z" fill="#fff"/><path d="M34 40v16M26 48h16" stroke="#5b4bb5" stroke-width="6" stroke-linecap="round"/><circle cx="64" cy="53" r="5" fill="#ff9fb9"/><circle cx="73" cy="43" r="5" fill="#6bb2e0"/>'],
+ [/직접/,'<rect x="16" y="18" width="56" height="68" rx="8" fill="#fff"/><path d="M28 36h32M28 50h26M28 64h16" stroke="#cabdf6" stroke-width="5" stroke-linecap="round"/><path d="m50 76 4-14 28-28 10 10-28 28z" fill="#ffd66e"/><path d="m50 76 4-14 10 10z" fill="#5b4bb5"/>'],
+ [/./,'<rect x="8" y="28" width="84" height="48" rx="8" fill="#fff"/><path d="M64 28h20a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8H64z" fill="#ffd66e"/><path d="M18 44h34M18 58h22" stroke="#8cc9f0" stroke-width="6"/>']
+];
+const tones=['--lilac','--sky','--butter','--pink','--peach','--mint'];
+
+function show(id){ for(const s of ['login','shop','check','done','admin']) $(s).hidden=s!==id; scrollTo(0,0); }
+const etc=()=>$('etc').value.trim();
+const label=()=>pick===OWN?etc():pick;
+
+function draw(){
+  $('grid').innerHTML=me.items.map((x,i)=>`<label class="p" style="background:var(${tones[i%6]})"><input type="radio" name="gift" id="gift-${i}" value="${esc(x)}"${x===pick?' checked':''}><svg viewBox="0 0 100 100" aria-hidden="true">${art.find(a=>a[0].test(x))[1]}</svg><b>${esc(x)}</b></label>`).join('');
+  bar();
+}
+function bar(){
+  $('own').hidden=pick!==OWN;
+  $('sum').textContent=label()?`${label()} ${won(me.total)}`:'';
+  $('next').disabled=!label();
+  $('next').textContent=label()?'확인하기':pick===OWN?'상품권 이름을 적어 주세요':'상품권을 골라 주세요';
+}
+const slip=()=>`<div><span>이름</span><span>${esc(me.name)}</span></div><div><span>상품권</span><span>${esc(label())}</span></div><div><span>금액</span><span>${won(me.total)}</span></div>`;
+
+function load(r){
+  me=r; pick=r.order&&r.items.includes(r.order.choice)?r.order.choice:'';
+  $('etc').value=r.order?.etc||'';
+  $('hi').textContent=r.name+' 어린이의 상금';
+  $('prize').textContent=won(r.total);
+  $('from').innerHTML=r.prizes.length>1?r.prizes.map(p=>`<li>${esc(p.title)} ${won(p.amount)}</li>`).join(''):'';
+  $('note').textContent=['한 가지를 고르면 상금 전체를 그 상품권으로 드려요.',r.deadline&&r.open?`${r.deadline}까지 신청할 수 있어요.`:'',r.notice].filter(Boolean).join(' ');
+}
+function finish(){
+  $('dh').textContent='신청이 끝났어요!';
+  $('dp').textContent='바꾸고 싶으면 담당 선생님께 말씀해 주세요.';
+  $('s2').innerHTML=slip(); show('done');
+}
+function reset(){ me=null; pick=pin=kid=''; $('f').reset(); $('e1').textContent=''; show('login'); }
+
+$('last4').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,4));
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  kid=$('kid').value.replace(/\s/g,'').normalize('NFC'); pin=$('last4').value;
+  $('e1').textContent=!kid?'아이 이름을 넣어 주세요.':pin.length!==4?'휴대폰 번호 마지막 4자리를 넣어 주세요.':'';
+  if($('e1').textContent) return;
+  $('go').disabled=true; $('go').textContent='확인하고 있어요';
+  const r=await api({action:'check',name:kid,pin});
+  $('go').disabled=false; $('go').textContent='상금 확인하기';
+  if(!r.ok){ $('e1').textContent=r.error; return; }
+  load(r);
+  if(!r.open) $('e1').textContent=`${r.name} 어린이의 상금은 ${won(r.total)}이에요. 상품권 신청은 마감되었어요.`;
+  else { draw(); show('shop'); }
+});
+$('grid').addEventListener('change',e=>{
+  pick=e.target.value; bar();
+  if(pick===OWN){ $('etc').focus({preventScroll:true}); $('own').scrollIntoView({block:'center',behavior:'smooth'}); }
+});
+$('etc').addEventListener('input',bar);
+$('next').onclick=()=>{ $('s1').innerHTML=slip(); $('e2').textContent=''; show('check'); };
+$('back').onclick=()=>{ draw(); show('shop'); };
+$('out').onclick=$('home').onclick=reset;
+$('send').onclick=async()=>{
+  $('send').disabled=$('back').disabled=true; $('send').textContent='신청하고 있어요';
+  const r=await api({action:'order',name:kid,pin,choice:pick,etc:pick===OWN?etc():''});
+  $('send').disabled=$('back').disabled=false; $('send').textContent='신청하기';
+  if(!r.ok){ $('e2').textContent=r.error; return; }
+  load(r); finish();
+};
+// ----- 관리자
+let apw='', kids=[], tab='all', ask=-1, busy=false;
+const names={all:'전체',done:'신청함',none:'아직 안 함',free:'풀어 줌'};
+function leave(){ apw=''; kids=[]; tab='all'; ask=-1; $('af').reset(); $('af').hidden=false; $('panel').hidden=true; $('sumup').innerHTML=$('kids').innerHTML=''; $('e3').textContent=''; }
+function board(){
+  const n=s=>kids.filter(k=>s==='all'||k.state===s).length, sum={};
+  for(const k of kids) if(k.state==='done'){ const s=sum[k.choice]??=[0,0]; s[0]++; s[1]+=k.total; }
+  $('sumup').innerHTML=Object.entries(sum).map(([c,s])=>`<span>${esc(c)} ${s[0]}명 ${won(s[1])}</span>`).join('')||'<span>아직 신청한 아이가 없어요</span>';
+  $('tabs').innerHTML=Object.keys(names).map(s=>`<button class="sub" data-t="${s}" aria-pressed="${s===tab}">${names[s]} ${n(s)}</button>`).join('')+`<button class="sub" id="re"${busy?' disabled':''}>새로고침</button>`;
+  $('kids').innerHTML=kids.map((k,i)=>tab!=='all'&&k.state!==tab?'':`<div class="k ${k.state==='done'?'did':k.state==='free'?'free':''}"><b>${esc(k.name)}</b><span class="num">${won(k.total)}</span>`+
+    `<p>번호 ${esc(k.pin)} · ${k.state==='none'?'아직 신청하지 않았어요':k.state==='free'?`다시 신청할 수 있어요 (전에 고른 것: ${esc(k.choice)})`:`${esc(k.choice)} 신청함 · ${esc(k.time)}`}</p>`+
+    (k.state!=='done'?'':ask===i?`<div class="act"><span>다시 신청하게 할까요?</span><button data-yes="${i}"${busy?' disabled':''}>네, 풀어 주기</button><button class="sub" data-no="1"${busy?' disabled':''}>아니요</button></div>`
+      :`<div class="act"><button class="sub" data-ask="${i}">신청 풀어 주기</button></div>`)+`</div>`).join('')||'<p style="padding:24px 0">해당하는 아이가 없어요.</p>';
+}
+async function adminCall(q){
+  if(busy) return; busy=true; $('ago').disabled=true; if(kids.length) board();
+  const pw=apw, r=await api({...q,admin:pw});
+  busy=false; $('ago').disabled=false;
+  if(apw!==pw||!pw) return; // 기다리는 동안 나간 경우
+  $('e3').textContent=r.ok?'':r.error;
+  if(r.ok){ kids=r.kids; ask=-1; $('af').hidden=true; $('panel').hidden=false; $('adminpw').value=''; }
+  if(!$('panel').hidden) board();
+}
+$('toadm').onclick=()=>{ reset(); leave(); show('admin'); $('adminpw').focus(); };
+$('aout').onclick=()=>{ leave(); show('login'); };
+$('af').addEventListener('submit',e=>{ e.preventDefault(); apw=$('adminpw').value.trim(); if(apw) adminCall({action:'list'}); else $('e3').textContent='비밀번호를 넣어 주세요.'; });
+$('tabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.id==='re') adminCall({action:'list'}); else { tab=b.dataset.t; ask=-1; board(); } });
+$('kids').addEventListener('click',e=>{
+  const d=e.target.closest('button')?.dataset; if(!d||busy) return;
+  if(d.yes){ const k=kids[d.yes]; adminCall({action:'release',name:k.name,pin:k.pin}); }
+  else { ask=d.ask?+d.ask:-1; board(); }
+});
+$('demo').hidden=!!API_URL;
+// 새 버전으로 바뀔 때 적던 이름만 되살림 (번호는 남기지 않음)
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({kid:$('kid').value}));
+hot?.ready?.(d=>{ if(d?.kid&&!$('kid').value) $('kid').value=d.kid; });
+}
+</script>
+</body>
+</html>
